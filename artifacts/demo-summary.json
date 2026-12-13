@@ -1,0 +1,46 @@
+{
+  "mode": "local-capture",
+  "model": "offline-sim-1",
+  "captured_spans": 31,
+  "runs": {
+    "naive": {
+      "variant": "naive",
+      "steps": 5,
+      "tool_calls": 11,
+      "tool_errors": 4,
+      "input_tokens": 12608,
+      "output_tokens": 450,
+      "cost_usd_est": 0.044574,
+      "duration_s": 0.0299,
+      "unknown_deadlines": 2,
+      "step_input_tokens": [
+        243,
+        407,
+        3729,
+        4031,
+        4198
+      ],
+      "total_tokens": 13058,
+      "answer": "Sample Agent Tracing Challenge: eligible; IP: entrant retains ownership; sponsor gets a non-exclusive license; days left: unknown (deadline tool failed)\nSample Hack Night: NOT eligible; IP: entrant retains ownership; 8 days left\nSample Open Grant: eligible; IP: winners must assign intellectual property to the sponsor; days left: unknown (deadline tool failed)\nSample Voice Hackathon: eligible; IP: entrant retains ownership; no reporting duties; 43 days left"
+    },
+    "fixed": {
+      "variant": "fixed",
+      "steps": 4,
+      "tool_calls": 9,
+      "tool_errors": 0,
+      "input_tokens": 2506,
+      "output_tokens": 373,
+      "cost_usd_est": 0.013113,
+      "duration_s": 0.0029,
+      "unknown_deadlines": 0,
+      "step_input_tokens": [
+        243,
+        407,
+        782,
+        1074
+      ],
+      "total_tokens": 2879,
+      "answer": "Sample Agent Tracing Challenge: eligible; IP: entrant retains ownership; sponsor gets a non-exclusive license; 14 days left\nSample Hack Night: NOT eligible; IP: entrant retains ownership; 8 days left\nSample Open Grant: eligible; IP: winners must assign intellectual property to the sponsor; 22 days left\nSample Voice Hackathon: eligible; IP: entrant retains ownership; no reporting duties; 43 days left"
+    }
+  }
+}

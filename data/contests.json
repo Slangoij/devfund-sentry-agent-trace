@@ -1,0 +1,22 @@
+[
+  {
+    "id": "c1",
+    "name": "Sample Agent Tracing Challenge",
+    "deadline": "12/27/2026 11:59 PM PST"
+  },
+  {
+    "id": "c2",
+    "name": "Sample Hack Night",
+    "deadline": "2026-12-21"
+  },
+  {
+    "id": "c3",
+    "name": "Sample Open Grant",
+    "deadline": "Jan 4, 2027"
+  },
+  {
+    "id": "c4",
+    "name": "Sample Voice Hackathon",
+    "deadline": "2027-01-25"
+  }
+]

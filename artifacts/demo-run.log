@@ -1,0 +1,18 @@
+[tracing] mode=local-capture  model=offline-sim-1 (offline-sim)
+[tracing] SENTRY_DSN is not set: spans are captured in memory only and NOT sent to Sentry.
+
+== naive ==  steps=5 tool_calls=11 tool_errors=4 tokens=13058 (in 12608 / out 450) cost~$0.044574 unknown_deadlines=2
+Sample Agent Tracing Challenge: eligible; IP: entrant retains ownership; sponsor gets a non-exclusive license; days left: unknown (deadline tool failed)
+Sample Hack Night: NOT eligible; IP: entrant retains ownership; 8 days left
+Sample Open Grant: eligible; IP: winners must assign intellectual property to the sponsor; days left: unknown (deadline tool failed)
+Sample Voice Hackathon: eligible; IP: entrant retains ownership; no reporting duties; 43 days left
+
+== fixed ==  steps=4 tool_calls=9 tool_errors=0 tokens=2879 (in 2506 / out 373) cost~$0.013113 unknown_deadlines=0
+Sample Agent Tracing Challenge: eligible; IP: entrant retains ownership; sponsor gets a non-exclusive license; 14 days left
+Sample Hack Night: NOT eligible; IP: entrant retains ownership; 8 days left
+Sample Open Grant: eligible; IP: winners must assign intellectual property to the sponsor; 22 days left
+Sample Voice Hackathon: eligible; IP: entrant retains ownership; no reporting duties; 43 days left
+
+tokens 13058 -> 2879 (78% fewer); tool errors 4 -> 0; tool calls 11 -> 9
+[summary] artifacts/demo-summary.json  (captured spans: 31)
+[sentry] Sentry will get errors from this app but none of its logs. The checklist shows what to change. If you're setting up Sentry, it is strongly recommended to check your setup against Sentry's official setup checklist, included in the sentry-sdk package you installed: /home/slango/devfund-sentry-agent-trace/.venv/lib/python3.12/site-packages/sentry_sdk/SETUP_CHECKLIST.md (hide with SENTRY_AGENT_HINTS=0)
