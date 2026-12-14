@@ -21,8 +21,9 @@ PYTHONPATH=src .venv/bin/python -m scout_trace.demo # offline simulator, spans c
 ```
 With real services (this is what produces the screenshots for the post):
 ```bash
-export SENTRY_DSN='<your project DSN>'
-export ANTHROPIC_API_KEY='<your key>'
+# In zsh, enter each value silently so it does not appear in shell history.
+read -rs 'SENTRY_DSN?Sentry DSN: '; export SENTRY_DSN
+read -rs 'ANTHROPIC_API_KEY?Anthropic API key: '; export ANTHROPIC_API_KEY
 PYTHONPATH=src .venv/bin/python -m scout_trace.demo --model anthropic
 ```
 In Sentry open Dashboards -> AI Agents (Overview, Models, Tools), the AI Spans view of a trace, and Conversations

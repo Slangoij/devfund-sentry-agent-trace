@@ -11,7 +11,7 @@
       "input_tokens": 12608,
       "output_tokens": 450,
       "cost_usd_est": 0.044574,
-      "duration_s": 0.0299,
+      "duration_s": 0.0572,
       "unknown_deadlines": 2,
       "step_input_tokens": [
         243,
@@ -31,7 +31,7 @@
       "input_tokens": 2506,
       "output_tokens": 373,
       "cost_usd_est": 0.013113,
-      "duration_s": 0.0029,
+      "duration_s": 0.0051,
       "unknown_deadlines": 0,
       "step_input_tokens": [
         243,

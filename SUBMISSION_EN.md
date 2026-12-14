@@ -1,5 +1,5 @@
 # DEV submission draft (English). Publish this one: non-English posts are not eligible for prizes.
-# Replace every <<...>> with real values from your own Sentry project BEFORE publishing.
+# Replace every <<...>> with real values from your own Sentry project BEFORE publishing. Verify every claim against the actual run; revise or remove claims the traces do not support.
 
 ```text
 ---
@@ -39,12 +39,12 @@ The Models view showed input tokens per request climbing from <<A>> to <<B>>.
 **What went wrong.** Two things. First, `fetch_rules` returned the whole rules document (about 3,000 characters)
 for every contest and all of it stayed in the history, so each later model request paid for it again.
 Second, the Tools view showed `check_deadline` failing <<N>> times with `ValueError`: the tool only parsed ISO
-dates, but real rules write dates like `12/27/2026 11:59 PM PST`. The model retried the identical call once and
-then reported "days left: unknown" for those contests, so the answer was also incomplete.
+dates, but the synthetic fixtures include dates like `12/27/2026 11:59 PM PST`. <<Describe the actual model's
+retry behavior and its effect on the answer, supported by the trace.>>
 
 **How I fixed it.** `fetch_rules` now returns only the clauses the question needs, and `check_deadline` accepts
 the date formats that appear in real rules and gives a clear error otherwise.
-After the fix: <<N>> tool errors, <<N>> tokens (<<X>>% fewer), every deadline answered.
+After the fix: <<N>> tool errors, <<N>> tokens (<<X>>% fewer), <<describe deadline results>>.
 
 ## Traces and Screenshots
 <<screenshot: AI Agents overview for both runs>>
@@ -53,9 +53,7 @@ After the fix: <<N>> tool errors, <<N>> tokens (<<X>>% fewer), every deadline an
 <<screenshot: trace waterfall of the fixed run>>
 
 ## Bonus
-Conversations replayed both runs side by side, which made the retry after each failed tool call easy to spot.
-The Tool Errors widget counted the failed `check_deadline` calls, and the input-token column of the `chat` spans
-exposed the wasted tokens from the oversized tool results.
+<<Describe any Conversations or Tools findings verified in Sentry, or remove this optional section.>>
 ```
 
 Note for the publisher (not part of the post): numbers from the offline simulator in this repository
