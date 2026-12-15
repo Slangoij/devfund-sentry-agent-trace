@@ -70,3 +70,11 @@ def test_consecutive_runs_get_distinct_trace_ids(capture):
     r1 = run_agent(TASK, SimModel(), "naive", conversation_id="conv-a")
     r2 = run_agent(TASK, SimModel(), "fixed", conversation_id="conv-b")
     assert r1.trace_id and r2.trace_id and r1.trace_id != r2.trace_id
+
+
+def test_auto_enabling_integrations_disabled(capture):
+    import sentry_sdk
+
+    enabled = set(sentry_sdk.get_client().integrations.keys())
+    assert "anthropic" not in enabled
+    assert "httpx2" not in enabled

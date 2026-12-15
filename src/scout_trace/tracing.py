@@ -51,10 +51,12 @@ def init_tracing(dsn: str | None = None, capture: CapturingTransport | None = No
     data_collection = {"gen_ai": {"inputs": True, "outputs": True}}
     if capture is not None:
         sentry_sdk.init(dsn=dsn or LOCAL_DSN, traces_sample_rate=1.0,
-                        data_collection=data_collection, transport=capture)
+                        data_collection=data_collection, auto_enabling_integrations=False,
+                        transport=capture)
         return "local-capture"
     if dsn:
         sentry_sdk.init(dsn=dsn, traces_sample_rate=1.0, data_collection=data_collection,
+                        auto_enabling_integrations=False,
                         environment=os.environ.get("SENTRY_ENVIRONMENT", "demo"))
         return "sentry"
     return "disabled"
