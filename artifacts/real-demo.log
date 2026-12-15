@@ -1,20 +1,24 @@
 [tracing] mode=sentry  model=deepseek-chat (deepseek)
 
-== naive ==  steps=5 tool_calls=11 tool_errors=2 tokens=4198 (in 3463 / out 735) cost~$0.021414 unknown_deadlines=0 trace_id=028e0f8011b942afa17674ff6fa3cdd1
-Here are the four contests, from the perspective of a developer residing in South Korea:
+== naive ==  steps=4 tool_calls=11 tool_errors=2 tokens=3916 (in 3264 / out 652) cost~$0.019572 unknown_deadlines=0 trace_id=3b08ced53b8b4f7092f1e761d613e79e
+Here are the four contests, one line each:
 
-- **Sample Agent Tracing Challenge** — Eligible (18+, KR explicitly OK). IP: entrant retains ownership; sponsor gets a non-exclusive license. 14 days left (deadline 2026-12-27 11:59 PM PST; note the tool couldn't parse the PST timestamp directly, so 14 days is from the calendar date only).
-- **Sample Hack Night** — **Not eligible** (US residents only). IP: entrant retains ownership. 8 days left (deadline 2026-12-21).
-- **Sample Open Grant** — Eligible (worldwide, KR OK), but note the IP condition: winners must assign IP to the sponsor. 22 days left (deadline 2027-01-04).
-- **Sample Voice Hackathon** — Eligible (18+, KR OK). IP: entrant retains ownership, no reporting duties. 43 days left (deadline 2027-01-25).
+- **Sample Agent Tracing Challenge** — Eligible (South Korea OK, 18+) · IP: you retain ownership, sponsor gets a non-exclusive license · 14 days left (deadline 12/27/2026, counted to the date only)
+- **Sample Hack Night** — NOT eligible (US residents only) · IP: enters retain ownership · 8 days left
+- **Sample Open Grant** — Eligible (worldwide, South Korea OK) · IP: winners must **assign** IP to the sponsor · 22 days left
+- **Sample Voice Hackathon** — Eligible (South Korea OK, 18+) · IP: you retain ownership, no reporting duties · 43 days left
 
-Caveat: all four are flagged in their rules as sample fixtures rather than real contests, and the "days left" counts come only from the date portion of each deadline (the two timestamps with times/timezones couldn't be parsed by the deadline tool), so treat those numbers as approximate — verify exact cutoffs in the original rules.
+Two notes: the deadline tool only accepts `YYYY-MM-DD`, so the c1 and c3 deadlines were counted to the date (c1 is a PST timestamp, so it may be effectively a day less depending on your timezone). These are sample fixtures, not real contests.
 
-== fixed ==  steps=3 tool_calls=9 tool_errors=0 tokens=1218 (in 748 / out 470) cost~$0.009294 unknown_deadlines=0 trace_id=a670e106e0f442f8bc91ddf9d0e44623
-Sample Agent Tracing Challenge (c1) — Eligible from South Korea (18+); IP: entrant retains ownership, sponsor gets non-exclusive license; 14 days left.
-Sample Hack Night (c2) — Not eligible (US residents only); IP: entrant retains ownership; 8 days left.
-Sample Open Grant (c3) — Eligible from South Korea (worldwide); IP: winners must assign IP to sponsor; 22 days left.
-Sample Voice Hackathon (c4) — Eligible from South Korea (18+); IP: entrant retains ownership, no reporting duties; 43 days left.
+== fixed ==  steps=3 tool_calls=9 tool_errors=0 tokens=1299 (in 767 / out 532) cost~$0.010281 unknown_deadlines=0 trace_id=c9af43ef54dc4305bb7b2fb34e88b481
+Here are the results for a developer living in South Korea:
 
-tokens 4198 -> 1218 (71% fewer); tool errors 2 -> 0; tool calls 11 -> 9
+- **Sample Agent Tracing Challenge** — Eligible (KR ok, 18+); entrant retains ownership, sponsor gets a non-exclusive license; **14 days left**
+- **Sample Hack Night** — Not eligible (US residents only, KR excluded); entrant retains ownership; **8 days left**
+- **Sample Open Grant** — Eligible (worldwide, KR ok); winners must assign IP to the sponsor; **22 days left**
+- **Sample Voice Hackathon** — Eligible (KR ok, 18+); entrant retains ownership, no reporting duties; **43 days left**
+
+Note: only **Sample Hack Night** is closed to you. Be aware that **Sample Open Grant** requires assigning your IP to the sponsor if you win — the other two eligible contests let you keep ownership.
+
+tokens 3916 -> 1299 (67% fewer); tool errors 2 -> 0; tool calls 11 -> 9
 [summary] artifacts/real-demo-summary.json  (captured spans: 0)
