@@ -1,10 +1,10 @@
 # 사용자가 제출하기 전에 할 일 (마감 2026-12-27 23:59 PST = 한국시간 12-28 16:59)
-1. [ ] Sentry 무료 계정과 프로젝트(Python)를 만들고 DSN을 복사합니다. 무료 Developer 플랜에 Agent Tracing이 포함됩니다.
-2. [ ] Anthropic API 키를 준비합니다(없으면 다른 모델 어댑터를 `models.py`에 추가해야 합니다).
-3. [ ] 셸에서 `read -rs 'SENTRY_DSN?Sentry DSN: '; export SENTRY_DSN` 및 `read -rs 'ANTHROPIC_API_KEY?Anthropic API key: '; export ANTHROPIC_API_KEY`를 각각 실행하여 입력값이 화면과 명령 이력에 남지 않게 입력합니다(zsh 기준). 그 셸에서 `PYTHONPATH=src .venv/bin/python -m scout_trace.demo --model anthropic`을 실행합니다. 실제 모델 사용료가 발생할 수 있습니다.
-4. [ ] Sentry의 AI Agents 대시보드, 추적 폭포 화면, Models 화면, Conversations에서 naive와 fixed를 캡처합니다.
+1. [x] Sentry 무료 계정과 프로젝트(Python)를 만들고 DSN을 `~/.sentry-dsn`에 저장했습니다.
+2. [x] DeepSeek API 키(`DEEPSEEK_API_KEY`)와 Anthropic 호환 주소(`https://api.deepseek.com/anthropic`)로 실제 실행을 마쳤습니다.
+3. [x] `PYTHONPATH=src .venv/bin/python -m scout_trace.demo --model deepseek --out artifacts/real-demo-summary.json` 실행 완료 (`naive` `028e0f8011b942afa17674ff6fa3cdd1`, `fixed` `a670e106e0f442f8bc91ddf9d0e44623`).
+4. [ ] 브라우저에서 Sentry의 AI Agents 대시보드, 추적 폭포 화면, Models 화면, Conversations에서 naive와 fixed를 확인하고 캡처합니다.
 5. [ ] 시연 영상(화면 녹화) 또는 접속 가능한 링크를 준비합니다.
-6. [ ] SUBMISSION_EN.md 의 <<...>> 를 실제 값으로 모두 바꿉니다. 시뮬레이터 수치는 쓰지 않습니다.
+6. [ ] `SUBMISSION_EN.md`에 남은 `<<...>>`(영상 링크, 스크린샷, 실제 확인한 Sentry 화면 설명)를 채웁니다. 실측 수치(4,198 → 1,218토큰 등)는 이미 반영되어 있습니다.
 7. [ ] 게시글은 영어로, 태그에 `sentrychallenge` 를 넣어 DEV 계정으로 게시합니다(한국어 글은 상금 대상이 아닙니다).
 8. [ ] 응모는 1인 1건입니다. 이미 다른 Sentry 챌린지 글이 있으면 첫 글만 인정됩니다.
 9. [ ] 입상 시 지급 절차: 확인서 서명, 세금 서류(W-9 언급, 한국 거주자 서류는 원문에 없음)를 7영업일 안에 내야 합니다.

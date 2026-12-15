@@ -21,10 +21,12 @@ PYTHONPATH=src .venv/bin/python -m scout_trace.demo # offline simulator, spans c
 ```
 With real services (this is what produces the screenshots for the post):
 ```bash
-# In zsh, enter each value silently so it does not appear in shell history.
-read -rs 'SENTRY_DSN?Sentry DSN: '; export SENTRY_DSN
-read -rs 'ANTHROPIC_API_KEY?Anthropic API key: '; export ANTHROPIC_API_KEY
-PYTHONPATH=src .venv/bin/python -m scout_trace.demo --model anthropic
+# DeepSeek Anthropic-compatible endpoint (used for the submission run)
+source ~/.sentry-dsn
+PYTHONPATH=src .venv/bin/python -m scout_trace.demo --model deepseek --out artifacts/real-demo-summary.json
+
+# Or Anthropic directly
+PYTHONPATH=src .venv/bin/python -m scout_trace.demo --model anthropic --out artifacts/real-demo-summary.json
 ```
 In Sentry open Dashboards -> AI Agents (Overview, Models, Tools), the AI Spans view of a trace, and Conversations
 (each run sets `gen_ai.conversation.id` to `demo-naive` / `demo-fixed`).

@@ -1,0 +1,48 @@
+{
+  "mode": "sentry",
+  "model": "deepseek-chat",
+  "provider": "deepseek",
+  "captured_spans": 0,
+  "runs": {
+    "naive": {
+      "variant": "naive",
+      "steps": 5,
+      "tool_calls": 11,
+      "tool_errors": 2,
+      "input_tokens": 3463,
+      "output_tokens": 735,
+      "cost_usd_est": 0.021414,
+      "duration_s": 3.8554,
+      "unknown_deadlines": 0,
+      "step_input_tokens": [
+        188,
+        238,
+        2597,
+        207,
+        233
+      ],
+      "trace_id": "028e0f8011b942afa17674ff6fa3cdd1",
+      "total_tokens": 4198,
+      "answer": "Here are the four contests, from the perspective of a developer residing in South Korea:\n\n- **Sample Agent Tracing Challenge** — Eligible (18+, KR explicitly OK). IP: entrant retains ownership; sponsor gets a non-exclusive license. 14 days left (deadline 2026-12-27 11:59 PM PST; note the tool couldn't parse the PST timestamp directly, so 14 days is from the calendar date only).\n- **Sample Hack Night** — **Not eligible** (US residents only). IP: entrant retains ownership. 8 days left (deadline 2026-12-21).\n- **Sample Open Grant** — Eligible (worldwide, KR OK), but note the IP condition: winners must assign IP to the sponsor. 22 days left (deadline 2027-01-04).\n- **Sample Voice Hackathon** — Eligible (18+, KR OK). IP: entrant retains ownership, no reporting duties. 43 days left (deadline 2027-01-25).\n\nCaveat: all four are flagged in their rules as sample fixtures rather than real contests, and the \"days left\" counts come only from the date portion of each deadline (the two timestamps with times/timezones couldn't be parsed by the deadline tool), so treat those numbers as approximate — verify exact cutoffs in the original rules."
+    },
+    "fixed": {
+      "variant": "fixed",
+      "steps": 3,
+      "tool_calls": 9,
+      "tool_errors": 0,
+      "input_tokens": 748,
+      "output_tokens": 470,
+      "cost_usd_est": 0.009294,
+      "duration_s": 1.8922,
+      "unknown_deadlines": 0,
+      "step_input_tokens": [
+        188,
+        239,
+        321
+      ],
+      "trace_id": "a670e106e0f442f8bc91ddf9d0e44623",
+      "total_tokens": 1218,
+      "answer": "Sample Agent Tracing Challenge (c1) — Eligible from South Korea (18+); IP: entrant retains ownership, sponsor gets non-exclusive license; 14 days left.\nSample Hack Night (c2) — Not eligible (US residents only); IP: entrant retains ownership; 8 days left.\nSample Open Grant (c3) — Eligible from South Korea (worldwide); IP: winners must assign IP to sponsor; 22 days left.\nSample Voice Hackathon (c4) — Eligible from South Korea (18+); IP: entrant retains ownership, no reporting duties; 43 days left."
+    }
+  }
+}

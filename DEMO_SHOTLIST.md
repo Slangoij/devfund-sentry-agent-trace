@@ -10,7 +10,8 @@
 
 ```bash
 cd ~/devfund-sentry-agent-trace
-PYTHONPATH=src .venv/bin/python -m scout_trace.demo --model anthropic --out artifacts/real-demo-summary.json
+set -a; source ~/.sentry-dsn; source ~/.config/slango-ai-hub/env; set +a
+PYTHONPATH=src .venv/bin/python -m scout_trace.demo --model deepseek --out artifacts/real-demo-summary.json
 ```
 
 실행이 끝나면 `[tracing] mode=sentry`와 두 실행의 요약, `[summary]`를 확인합니다. 이 문구만으로 전송 성공을 판정하지 말고 Sentry에서 실제 추적이 도착했는지 확인합니다. 오류가 나거나 추적이 보이지 않으면 원인을 해결하기 전까지 제출하지 않습니다. 재실행도 모델 호출 비용이 발생할 수 있습니다.
