@@ -3,8 +3,8 @@
 2. [x] DeepSeek API 키(`DEEPSEEK_API_KEY`)와 Anthropic 호환 주소(`https://api.deepseek.com/anthropic`)로 실제 실행을 마쳤습니다.
 3. [x] `PYTHONPATH=src .venv/bin/python -m scout_trace.demo --model deepseek --out artifacts/real-demo-summary.json` 재실행 완료 (`auto_enabling_integrations=False` 적용, `naive` `3b08ced53b8b4f7092f1e761d613e79e`, `fixed` `c9af43ef54dc4305bb7b2fb34e88b481`).
 4. [x] 브라우저에서 Sentry의 `Explore -> Traces` 폭포수 화면에서 `naive`(16스팬·이슈 1건)와 `fixed`(13스팬·이슈 0건)를 중복 없이 확인하고 캡처했습니다.
-5. [ ] 시연 영상(화면 녹화) 또는 접속 가능한 링크를 준비합니다.
-6. [ ] `SUBMISSION_EN.md`에 남은 `<<...>>`(영상 링크, 방금 찍은 스크린샷 2장 업로드, 선택 공개 저장소 링크)를 채웁니다. 최신 실측 수치(3,916 → 1,299토큰, 67% 감소, 3.73초 → 2.60초)와 폭포수 화면 설명은 반영되어 있습니다.
+5. [x] 1080p 시연 영상(`artifacts/demo-video.mp4`, 34초)과 정리된 폭포수 캡처 2장(`docs/images/sentry-naive-waterfall.png`, `docs/images/sentry-fixed-waterfall.png`)을 제작·검증했습니다.
+6. [ ] `SUBMISSION_EN.md`에 남은 `<<...>>`(시연 영상 링크, 캡처 2장 업로드, 선택 공개 저장소 링크)를 채워 DEV에 게시합니다. 최신 실측 수치(3,916 → 1,299토큰, 67% 감소, 3.73초 → 2.60초)와 폭포수 화면 설명은 반영되어 있습니다.
 7. [ ] 게시글은 영어로, 태그에 `sentrychallenge` 를 넣어 DEV 계정으로 게시합니다(한국어 글은 상금 대상이 아닙니다).
 8. [ ] 응모는 1인 1건입니다. 이미 다른 Sentry 챌린지 글이 있으면 첫 글만 인정됩니다.
 9. [ ] 입상 시 지급 절차: 확인서 서명, 세금 서류(W-9 언급, 한국 거주자 서류는 원문에 없음)를 7영업일 안에 내야 합니다.

@@ -18,10 +18,10 @@ through the Anthropic Python SDK (`https://api.deepseek.com/anthropic`) with a p
 I wrote two versions on purpose, a naive one and a fixed one, so the traces could show what changed.
 
 ## Demo
-<<link to a screen recording of `python -m scout_trace.demo --model deepseek` and the Sentry trace views>>
+<<upload or link artifacts/demo-video.mp4 (34s 1080p walkthrough: live terminal run + naive/fixed Sentry waterfalls + comparison table)>>
 
 ## Code
-<<optional public repository link; remove this section if not publishing the repo>>
+<<optional public repository link (e.g. https://github.com/Slangoij/devfund-sentry-agent-trace); remove this section if keeping the repo private>>
 
 ## How I Traced My Agent with Sentry
 I used the Sentry Python SDK 3.1.0 with manual instrumentation, so it does not depend on a model library:
@@ -58,12 +58,8 @@ of 188, 245, and 334), and 2.60 seconds (30% faster). All four contest deadlines
 attempt with no retries.
 
 ## Traces and Screenshots
-<<upload screenshot: trace waterfall of the naive run (3b08ced53b8b4f7092f1e761d613e79e) — 3.73s, 16 spans, 1 issue, two red check_deadline error spans and retry calls, plus right-side gen_ai.chat token/prompt panel>>
-<<upload screenshot: trace waterfall of the fixed run (c9af43ef54dc4305bb7b2fb34e88b481) — 2.60s, 13 spans, 0 issues, all check_deadline calls succeeding on the first try>>
-<<optional screenshot: Sentry AI Agents overview or Models view>>
-
-## Bonus
-<<Describe any Conversations (`demo-naive` / `demo-fixed`) or Tools findings confirmed in Sentry, or remove this optional section.>>
+<<upload docs/images/sentry-naive-waterfall.png — naive run (3b08ced53b8b4f7092f1e761d613e79e): 3.73s, 16 spans, 1 issue, two red check_deadline error spans + retries>>
+<<upload docs/images/sentry-fixed-waterfall.png — fixed run (c9af43ef54dc4305bb7b2fb34e88b481): 2.60s, 13 spans, 0 issues, all check_deadline calls succeeding on the first try>>
 ```
 
 Note for the publisher (not part of the post): all numbers above come from the real `deepseek-chat` run saved in `artifacts/real-demo-summary.json` (not from the offline simulator). Verify that both trace IDs appear in your Sentry project before publishing.

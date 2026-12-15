@@ -10,11 +10,11 @@ contest-scout는 대회 참가 개발자를 위한 파이썬 에이전트 시제
 
 ## 시연
 
-<<`python -m scout_trace.demo --model deepseek` 실행과 Sentry 추적 화면이 담긴 녹화 영상 링크>>
+<<업로드/링크: `artifacts/demo-video.mp4` (34초 1080p 시연 영상: 실제 터미널 실행 + 개선 전/후 Sentry 폭포수 + 전후 비교표)>>
 
 ## 코드
 
-<<공개 저장소 링크. 저장소를 공개하지 않으면 이 절은 삭제>>
+<<공개 저장소 링크(예: `https://github.com/Slangoij/devfund-sentry-agent-trace`). 비공개 유지 시 이 절 삭제>>
 
 ## Sentry로 어떻게 추적했나
 
@@ -30,10 +30,5 @@ contest-scout는 대회 참가 개발자를 위한 파이썬 에이전트 시제
 
 ## 추적과 화면 캡처
 
-<<업로드: 처음 버전 추적 폭포수(`3b08ced53b8b4f7092f1e761d613e79e`) 캡처 — 3.73초, 16스팬, 이슈 1건, 빨간 `check_deadline` 오류 2건과 재시도, 오른쪽 `gen_ai.chat` 토큰·프롬프트 패널>>
-<<업로드: 수정 버전 추적 폭포수(`c9af43ef54dc4305bb7b2fb34e88b481`) 캡처 — 2.60초, 13스팬, 이슈 0건, 모든 `check_deadline` 첫 시도 성공>>
-<<선택 업로드: Sentry AI Agents 개요 또는 Models 화면 캡처>>
-
-## 보너스
-
-<<Sentry에서 실제로 확인한 Conversations(`demo-naive` / `demo-fixed`) 또는 Tools 화면 내용을 적거나, 확인되지 않으면 이 절을 삭제합니다.>>
+<<업로드: `docs/images/sentry-naive-waterfall.png` — 처음 버전(`3b08ced53b8b4f7092f1e761d613e79e`): 3.73초, 16스팬, 이슈 1건, 빨간 `check_deadline` 오류 2건과 재시도>>
+<<업로드: `docs/images/sentry-fixed-waterfall.png` — 수정 버전(`c9af43ef54dc4305bb7b2fb34e88b481`): 2.60초, 13스팬, 이슈 0건, 모든 `check_deadline` 첫 시도 성공>>
