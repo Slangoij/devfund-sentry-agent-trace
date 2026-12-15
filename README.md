@@ -16,7 +16,7 @@ Started on 2026-12-13 (inside the Sentry Agent Tracing Challenge entry period). 
 ## Run
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -e '.[dev]'
-.venv/bin/python -m pytest -q                       # 22 tests
+.venv/bin/python -m pytest -q                       # 25 tests
 PYTHONPATH=src .venv/bin/python -m scout_trace.demo # offline simulator, spans captured locally
 ```
 With real services (this is what produces the screenshots for the post):
