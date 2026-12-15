@@ -30,6 +30,7 @@ class RunResult:
     duration_s: float = 0.0
     unknown_deadlines: int = 0
     step_input_tokens: list[int] = field(default_factory=list)
+    trace_id: str = ""
 
     @property
     def total_tokens(self) -> int:
@@ -38,7 +39,7 @@ class RunResult:
     def as_dict(self) -> dict:
         d = {k: getattr(self, k) for k in ("variant", "steps", "tool_calls", "tool_errors", "input_tokens",
                                            "output_tokens", "cost_usd_est", "duration_s", "unknown_deadlines",
-                                           "step_input_tokens")}
+                                           "step_input_tokens", "trace_id")}
         d["total_tokens"] = self.total_tokens
         d["answer"] = self.answer
         return d
@@ -47,12 +48,19 @@ class RunResult:
 def run_agent(task: str, model: Model, variant: str, conversation_id: str | None = None) -> RunResult:
     if variant not in ("naive", "fixed"):
         raise ValueError("variant must be 'naive' or 'fixed'")
+    with sentry_sdk.isolation_scope() as scope:
+        scope.set_new_propagation_context()
+        return _run_agent_in_scope(task, model, variant, conversation_id)
+
+
+def _run_agent_in_scope(task: str, model: Model, variant: str, conversation_id: str | None) -> RunResult:
     tracing.set_conversation(conversation_id or f"conv-{uuid.uuid4().hex[:12]}")
     messages: list[dict] = [{"role": "user", "content": task}]
     result = RunResult(variant=variant, answer="")
     started = time.perf_counter()
 
     with tracing.agent_span(task, variant) as agent_span:
+        result.trace_id = getattr(agent_span, "trace_id", "") or ""
         agent_span.set_attribute("gen_ai.system_instructions", SYSTEM_PROMPT)
         agent_span.set_attribute("gen_ai.tool.definitions", json.dumps(tools.TOOL_DEFS))
         for _ in range(MAX_STEPS):

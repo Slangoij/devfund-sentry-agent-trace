@@ -45,3 +45,12 @@ def test_tool_error_is_sent_back_with_is_error_flag(capture):
              "content": "ValueError: bad", "is_error": True}]
     out = AnthropicModel._convert(msgs)
     assert out[-1]["content"][0]["is_error"] is True
+
+
+def test_custom_provider_and_model_name_are_recorded_on_spans(capture):
+    stub = StubClient()
+    r = run_agent("task", AnthropicModel(model="deepseek-chat", provider="deepseek", client=stub), "fixed")
+    assert r.steps == 2 and r.trace_id
+    chats = [s for s in capture.spans() if attr(s, "sentry.op") == "gen_ai.chat"]
+    assert {attr(s, "gen_ai.provider.name") for s in chats} == {"deepseek"}
+    assert {attr(s, "gen_ai.request.model") for s in chats} == {"deepseek-chat"}

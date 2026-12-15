@@ -64,3 +64,9 @@ def test_messages_use_the_documented_json_shape(capture):
     out = json.loads(attr(chat, "gen_ai.output.messages"))
     assert out[0]["parts"][0]["type"] == "tool_call"
     assert json.loads(attr(chat, "gen_ai.response.finish_reasons")) == ["tool_use"]
+
+
+def test_consecutive_runs_get_distinct_trace_ids(capture):
+    r1 = run_agent(TASK, SimModel(), "naive", conversation_id="conv-a")
+    r2 = run_agent(TASK, SimModel(), "fixed", conversation_id="conv-b")
+    assert r1.trace_id and r2.trace_id and r1.trace_id != r2.trace_id

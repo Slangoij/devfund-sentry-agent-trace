@@ -103,17 +103,27 @@ class SimModel:
         return "\n".join(lines)
 
 
+DEEPSEEK_BASE_URL = "https://api.deepseek.com/anthropic"
+
+
 class AnthropicModel:
-    """Real model through the Anthropic SDK. Needs ANTHROPIC_API_KEY (client is injectable for tests)."""
+    """Real model through the Anthropic SDK (or an Anthropic-compatible endpoint such as DeepSeek)."""
 
     provider = "anthropic"
 
-    def __init__(self, model: str = "claude-sonnet-5-5", client: Any = None, max_tokens: int = 1024) -> None:
+    def __init__(self, model: str = "claude-sonnet-5-5", client: Any = None, max_tokens: int = 1024,
+                 provider: str = "anthropic", api_key: str | None = None, base_url: str | None = None) -> None:
         if client is None:
             import anthropic
 
-            client = anthropic.Anthropic()
+            kwargs: dict[str, Any] = {}
+            if api_key:
+                kwargs["api_key"] = api_key
+            if base_url:
+                kwargs["base_url"] = base_url
+            client = anthropic.Anthropic(**kwargs)
         self.client, self.name, self.max_tokens = client, model, max_tokens
+        self.provider = provider
 
     def respond(self, system: str, messages: list[dict], tools: list[dict]) -> ModelReply:
         resp = self.client.messages.create(model=self.name, max_tokens=self.max_tokens, system=system,
