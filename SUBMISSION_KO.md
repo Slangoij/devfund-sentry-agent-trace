@@ -1,6 +1,6 @@
 # DEV 제출 초안의 한국어 대역
 
-내용 확인용입니다. 실제 게시는 영문 초안(`SUBMISSION_EN.md`)으로 합니다. 아래 본문에는 `deepseek-chat` 실제 실행(`artifacts/real-demo-summary.json`) 수치가 반영되어 있습니다. 남은 꺾쇠 항목(영상 링크, Sentry 화면 캡처, 브라우저에서 확인한 Sentry 화면 설명)만 채운 뒤 게시하십시오.
+내용 확인용입니다. 실제 게시는 영문 초안(`SUBMISSION_EN.md`)으로 합니다. 아래 본문에는 `deepseek-chat` 실제 실행(`artifacts/real-demo-summary.json`) 수치와 공개 저장소·영상·폭포수 이미지 링크가 모두 반영되어 있습니다.
 
 제목: Sentry로 대회 규정 점검 에이전트 디버깅하기
 
@@ -10,11 +10,11 @@ contest-scout는 대회 참가 개발자를 위한 파이썬 에이전트 시제
 
 ## 시연
 
-<<업로드/링크: `artifacts/demo-video.mp4` (34초 1080p 시연 영상: 실제 터미널 실행 + 개선 전/후 Sentry 폭포수 + 전후 비교표)>>
+- [34초 1080p 시연 영상 보기 / 다운로드 (MP4)](https://github.com/Slangoij/devfund-sentry-agent-trace/blob/master/artifacts/demo-video.mp4) ([원본 MP4 파일](https://raw.githubusercontent.com/Slangoij/devfund-sentry-agent-trace/master/artifacts/demo-video.mp4)) — `deepseek-chat` 실제 터미널 실행, 개선 전·후 Sentry 폭포수 화면, 전후 비교표를 담았습니다.
 
 ## 코드
 
-<<공개 저장소 링크(예: `https://github.com/Slangoij/devfund-sentry-agent-trace`). 비공개 유지 시 이 절 삭제>>
+- [Slangoij/devfund-sentry-agent-trace](https://github.com/Slangoij/devfund-sentry-agent-trace)
 
 ## Sentry로 어떻게 추적했나
 
@@ -30,5 +30,8 @@ contest-scout는 대회 참가 개발자를 위한 파이썬 에이전트 시제
 
 ## 추적과 화면 캡처
 
-<<업로드: `docs/images/sentry-naive-waterfall.png` — 처음 버전(`3b08ced53b8b4f7092f1e761d613e79e`): 3.73초, 16스팬, 이슈 1건, 빨간 `check_deadline` 오류 2건과 재시도>>
-<<업로드: `docs/images/sentry-fixed-waterfall.png` — 수정 버전(`c9af43ef54dc4305bb7b2fb34e88b481`): 2.60초, 13스팬, 이슈 0건, 모든 `check_deadline` 첫 시도 성공>>
+![처음 버전 Sentry 폭포수 화면 (3.73초, 16스팬, 이슈 1건, 빨간 check_deadline 오류 2건과 재시도)](https://raw.githubusercontent.com/Slangoij/devfund-sentry-agent-trace/master/docs/images/sentry-naive-waterfall.png)
+*처음 버전(`3b08ced53b8b4f7092f1e761d613e79e`): 3.73초, 16스팬, 이슈 1건 — 빨간 `check_deadline` 오류 2건이 추가 모델 호출과 재시도를 유발했습니다.*
+
+![수정 버전 Sentry 폭포수 화면 (2.60초, 13스팬, 이슈 0건, 모든 check_deadline 첫 시도 성공)](https://raw.githubusercontent.com/Slangoij/devfund-sentry-agent-trace/master/docs/images/sentry-fixed-waterfall.png)
+*수정 버전(`c9af43ef54dc4305bb7b2fb34e88b481`): 2.60초, 13스팬, 이슈 0건 — 네 건의 `check_deadline` 호출이 첫 시도에 모두 성공하고 총 토큰이 67% 줄었습니다.*
